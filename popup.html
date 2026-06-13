@@ -1,20 +1,155 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Word Counter</title>
+    <title>WordCounter</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        div{
-            color:white;
-            padding:4px 10px;
-            z-index: 999999;
-            background: #1a1a2e;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            width: 200px;
+            background: #0A0A0A;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .shell {
+            padding: 16px 16px 14px 18px;
+            border-left: 2px solid #C8A96E;
+            animation: fadeIn 180ms ease both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-3px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .label {
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #cecece;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #C8A96E;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .dot.active {
+            opacity: 1;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.3; }
+        }
+
+        .count-row {
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            margin-bottom: 14px;
+        }
+
+        .count {
+            font-family: 'DM Mono', monospace;
+            font-size: 48px;
+            font-weight: 300;
+            line-height: 1;
+            color: #F0EBE0;
+            letter-spacing: -0.03em;
+        }
+        .count.zero { color: #222; }
+
+        .count-unit {
+            font-size: 11px;
+            font-weight: 300;
+            color: #cecece;
+            padding-bottom: 5px;
+        }
+
+        /* Stats : 3 colonnes séparées par des traits */
+        .stats {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border-top: 1px solid #181818;
+            padding-top: 10px;
+        }
+
+        .stat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .stat + .stat {
+            border-left: 1px solid #1E1E1E;
+            padding-left: 10px;
+        }
+
+        .stat-label {
+            font-size: 8px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #cecece;
+        }
+
+        .stat-value {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: #cecece;
+        }
+
+        .empty {
+            font-size: 10px;
+            color: #282828;
+            line-height: 1.6;
+            padding: 2px 0 4px;
         }
     </style>
 </head>
 <body>
-    <div><strong id="container"></strong> mot(s)</div>
+    <div class="shell">
+        <div class="label">
+            Word Counter
+            <div class="dot" id="dot"></div>
+        </div>
+
+        <div class="count-row">
+            <span class="count zero" id="count">0</span>
+            <span class="count-unit" id="unit">mot</span>
+        </div>
+
+        <div id="stats" class="stats" style="display:none">
+            <div class="stat">
+                <span class="stat-label">Caractères</span>
+                <span class="stat-value" id="chars">—</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Phrases</span>
+                <span class="stat-value" id="sentences">—</span>
+            </div>
+        </div>
+
+        <div id="empty" class="empty">
+            Sélectionnez du texte<br>pour compter les mots
+        </div>
+    </div>
+
     <script src="popup.js"></script>
 </body>
 </html>

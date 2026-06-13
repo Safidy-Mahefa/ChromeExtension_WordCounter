@@ -1,21 +1,21 @@
 {
-    "manifest_version":3,
-    "name":"WordCounter",
-    "version":"1.0",
-    "description":"Count selected words",
-    "permissions":[
+    "manifest_version": 3,
+    "name": "WordCounter",
+    "version": "2.0",
+    "description": "Count selected words — crafted with precision",
+    "permissions": [
         "scripting",
         "activeTab",
         "storage"
     ],
-    "action":{
-        "default_popup":"popup.html"
+    "action": {
+        "default_popup": "popup.html"
     },
-    "content_scripts":[
+    "content_scripts": [
         {
-            "matches":["<all_urls>"],
-            "js":["content.js"],
-            "run_at":"document_end"
+            "matches": ["<all_urls>"],
+            "js": ["content.js"],
+            "run_at": "document_end"
         }
     ]
 }
